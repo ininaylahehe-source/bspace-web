@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSPACE — Etalase Proyek Akhir IK300 Mobile Programming</title>
+
+    <!-- Google Fonts: Montserrat & Plus Jakarta Sans dengan fallback sistem -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. VARIABEL TEMA & RESET DASAR (DARK PETROL + CYAN NEON)
+           ========================================================= */
+        :root {
+            --bg-deep: #061319;
+            --bg-mid: #091d26;
+            --bg-surface: #0b242e;
+            --bg-card: rgba(11, 36, 46, 0.72);
+            --bg-card-hover: rgba(14, 46, 59, 0.88);
+            --cyan-neon: #00e5ff;
+            --cyan-bright: #38f9ff;
+            --teal-accent: #14b8a6;
+            --text-primary: #f0fdfa;
+            --text-secondary: #b6d8df;
+            --text-muted: #7aa3ae;
+            --border-subtle: rgba(56, 249, 255, 0.18);
+            --border-glow: rgba(0, 229, 255, 0.55);
+            --shadow-glow: 0 0 24px rgba(0, 229, 255, 0.22);
+            --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+            --radius-pill: 9999px;
+            --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 50% -10%, rgba(0, 229, 255, 0.16) 0%, rgba(6, 19, 25, 0) 52%),
+                linear-gradient(180deg, #061319 0%, #081b23 48%, #061319 100%);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* =========================================================
+           2. NAVBAR (GLASSMORPHISM FIXED)
+           ========================================================= */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            width: 100%;
+            background: rgba(6, 19, 25, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(56, 249, 255, 0.14);
+        }
+
+        .navbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            gap: 16px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: 1.25rem;
+            letter-spacing: 0.14em;
+            color: #ffffff;
+            text-shadow: 0 0 18px rgba(0, 229, 255, 0.5);
+        }
+
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--cyan-bright);
+            box-shadow: 0 0 12px var(--cyan-neon), 0 0 22px var(--cyan-bright);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-link {
+            position: relative;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            padding: 6px 2px;
+            transition: color var(--transition);
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--cyan-neon), var(--cyan-bright));
+            box-shadow: 0 0 10px var(--cyan-neon);
+            border-radius: 2px;
+            transition: width var(--transition);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ffffff;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* =========================================================
+           3. HERO SECTION & PORTAL CAHAYA CYAN
+           ========================================================= */
+        .hero {
+            position: relative;
+            padding: 86px 0 96px;
+            text-align: center;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse 70% 55% at 50% 100%, rgba(0, 229, 255, 0.24) 0%, rgba(20, 184, 166, 0.08) 45%, rgba(6, 19, 25, 0) 78%),
+                radial-gradient(circle at 50% 15%, rgba(20, 184, 166, 0.14) 0%, rgba(6, 19, 25, 0) 60%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: var(--radius-pill);
+            background: rgba(11, 36, 46, 0.78);
+            border: 1px solid rgba(56, 249, 255, 0.36);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.18);
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            color: var(--cyan-bright);
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            margin-top: 24px;
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: clamp(3.1rem, 9vw, 5.8rem);
+            line-height: 1.02;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #ffffff 15%, #b8fbff 68%, #38f9ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 28px rgba(0, 229, 255, 0.35));
+        }
+
+        .hero-subtitle {
+            margin-top: 20px;
+            max-width: 660px;
+            font-size: clamp(0.95rem, 2vw, 1.08rem);
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .dosen-pill {
+            margin-top: 22px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 20px;
+            border-radius: var(--radius-pill);
+            background: rgba(9, 29, 38, 0.85);
+            border: 1px solid rgba(20, 184, 166, 0.48);
+            box-shadow: 0 0 18px rgba(20, 184, 166, 0.2);
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .dosen-pill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--cyan-bright);
+            box-shadow: 0 0 10px var(--cyan-bright);
+            flex-shrink: 0;
+        }
+
+        .dosen-pill strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .hero-actions {
+            margin-top: 32px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .btn-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 170px;
+            padding: 13px 28px;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+        }
+
+        .btn-pill-cyan {
+            background: rgba(0, 229, 255, 0.1);
+            color: #ffffff;
+            border: 1.5px solid var(--cyan-bright);
+            box-shadow: 0 0 22px rgba(0, 229, 255, 0.28), inset 0 0 14px rgba(0, 229, 255, 0.14);
+        }
+
+        .btn-pill-cyan:hover {
+            transform: translateY(-2px);
+            background: rgba(0, 229, 255, 0.22);
+            box-shadow: 0 0 32px rgba(56, 249, 255, 0.5), inset 0 0 18px rgba(56, 249, 255, 0.22);
+        }
+
+        /* Portal Cahaya Putih-Cyan */
+        .hero-portal-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 760px;
+            margin: 54px auto 0;
+            height: 26px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .hero-portal-bloom {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            height: 90px;
+            background: radial-gradient(ellipse 65% 100% at 50% 100%, rgba(56, 249, 255, 0.55) 0%, rgba(0, 229, 255, 0.18) 48%, rgba(6, 19, 25, 0) 80%);
+            filter: blur(16px);
+            pointer-events: none;
+        }
+
+        .hero-portal-bar {
+            position: relative;
+            width: 100%;
+            height: 4px;
+            border-radius: var(--radius-pill);
+            background: linear-gradient(90deg, rgba(0, 229, 255, 0) 0%, #38f9ff 14%, #ffffff 50%, #38f9ff 86%, rgba(0, 229, 255, 0) 100%);
+            box-shadow:
+                0 0 14px #ffffff,
+                0 0 28px var(--cyan-bright),
+                0 0 56px var(--cyan-neon);
+        }
+
+        /* =========================================================
+           4. MARQUEE RIBBON (ATAS & BAWAH ETALASE)
+           ========================================================= */
+        .marquee-ribbon {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            background: linear-gradient(90deg, #071922 0%, #0d2f3b 50%, #071922 100%);
+            border-top: 1px solid rgba(56, 249, 255, 0.22);
+            border-bottom: 1px solid rgba(56, 249, 255, 0.22);
+            padding: 13px 0;
+            user-select: none;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 32s linear infinite;
+        }
+
+        .marquee-ribbon:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .marquee-item {
+            white-space: nowrap;
+            font-family: var(--font-display);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            padding-right: 12px;
+        }
+
+        @keyframes marqueeScroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* =========================================================
+           5. SECTION ETALASE PROYEK & GRID KARTU (3 PER BARIS)
+           ========================================================= */
+        .showcase-section {
+            position: relative;
+            padding: 84px 0 92px;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(20, 184, 166, 0.1) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(0, 229, 255, 0.1) 0%, transparent 48%);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 52px;
+        }
+
+        .section-kicker {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+            color: var(--cyan-bright);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.9rem, 4vw, 2.7rem);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+        }
+
+        .section-line {
+            width: 72px;
+            height: 3px;
+            margin: 16px auto 0;
+            border-radius: var(--radius-pill);
+            background: linear-gradient(90deg, var(--teal-accent), var(--cyan-bright));
+            box-shadow: 0 0 14px var(--cyan-neon);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        @media (max-width: 640px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            background: var(--bg-card-hover);
+            border-color: var(--border-glow);
+            box-shadow:
+                0 18px 38px rgba(0, 0, 0, 0.48),
+                0 0 26px rgba(0, 229, 255, 0.24);
+        }
+
+        .card-thumb {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #071922;
+            border-bottom: 1px solid rgba(56, 249, 255, 0.14);
+        }
+
+        .card-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+        }
+
+        .project-card:hover .card-thumb img {
+            transform: scale(1.05);
+        }
+
+        .thumb-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(6, 19, 25, 0.08) 0%, rgba(6, 19, 25, 0.58) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-badge {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(6, 19, 25, 0.72);
+            border: 1.5px solid var(--cyan-bright);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.42);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cyan-bright);
+            transition: transform var(--transition), background var(--transition);
+        }
+
+        .project-card:hover .play-badge {
+            transform: scale(1.1);
+            background: rgba(0, 229, 255, 0.22);
+        }
+
+        .thumb-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background:
+                radial-gradient(circle at 50% 45%, rgba(0, 229, 255, 0.24) 0%, rgba(11, 36, 46, 0.92) 68%),
+                repeating-linear-gradient(135deg, rgba(56, 249, 255, 0.05) 0 12px, transparent 12px 24px);
+            color: var(--cyan-bright);
+            text-align: center;
+            padding: 16px;
+        }
+
+        .thumb-placeholder-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            border: 1px solid rgba(56, 249, 255, 0.45);
+            background: rgba(6, 19, 25, 0.65);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .thumb-placeholder span {
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+        }
+
+        .group-badge {
+            align-self: flex-start;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            background: rgba(0, 229, 255, 0.12);
+            border: 1px solid rgba(56, 249, 255, 0.34);
+            font-family: var(--font-display);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: var(--cyan-bright);
+            text-transform: uppercase;
+        }
+
+        .card-title {
+            margin-top: 10px;
+            font-family: var(--font-display);
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+
+        .card-desc {
+            margin-top: 8px;
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            padding-top: 16px;
+        }
+
+        .btn-detail {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #041218;
+            background: linear-gradient(90deg, var(--teal-accent) 0%, var(--cyan-bright) 100%);
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.28);
+            transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+        }
+
+        .btn-detail:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            box-shadow: 0 0 28px rgba(56, 249, 255, 0.55);
+        }
+
+        /* =========================================================
+           6. FOOTER MINIMALIS
+           ========================================================= */
+        .footer {
+            background: #040d12;
+            border-top: 1px solid rgba(56, 249, 255, 0.14);
+            padding: 28px 20px;
+            text-align: center;
+        }
+
+        .footer-main {
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .footer-sub {
+            margin-top: 8px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .footer-sub strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* =========================================================
+           7. MODAL DETAIL PROYEK
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(3, 10, 14, 0.82);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-dialog {
+            position: relative;
+            width: 100%;
+            max-width: 820px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: linear-gradient(165deg, rgba(11, 36, 46, 0.97) 0%, rgba(6, 19, 25, 0.98) 100%);
+            border: 1.5px solid rgba(56, 249, 255, 0.45);
+            border-radius: var(--radius-lg);
+            box-shadow:
+                0 28px 64px rgba(0, 0, 0, 0.72),
+                0 0 42px rgba(0, 229, 255, 0.22);
+            padding: 28px;
+            transform: translateY(18px) scale(0.97);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .modal-backdrop.open .modal-dialog {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            margin-top: 10px;
+            font-family: var(--font-display);
+            font-size: clamp(1.35rem, 3vw, 1.85rem);
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.25;
+        }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(56, 249, 255, 0.28);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background var(--transition), border-color var(--transition), transform var(--transition);
+        }
+
+        .modal-close:hover {
+            background: rgba(0, 229, 255, 0.2);
+            border-color: var(--cyan-bright);
+            transform: rotate(90deg);
+        }
+
+        .modal-video-box {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: #051016;
+            border: 1px solid rgba(56, 249, 255, 0.24);
+            margin-bottom: 22px;
+        }
+
+        .modal-video-box iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        .video-unavailable {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 24px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 229, 255, 0.14) 0%, rgba(5, 16, 22, 0.96) 72%);
+            color: var(--text-secondary);
+        }
+
+        .video-unavailable strong {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            color: var(--cyan-bright);
+            letter-spacing: 0.06em;
+        }
+
+        .modal-section-label {
+            font-family: var(--font-display);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--cyan-bright);
+            margin-bottom: 10px;
+        }
+
+        .modal-desc {
+            font-size: 0.96rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            margin-bottom: 24px;
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        @media (min-width: 560px) {
+            .members-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .member-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: var(--radius-sm);
+            background: rgba(6, 19, 25, 0.75);
+            border: 1px solid rgba(56, 249, 255, 0.18);
+        }
+
+        .member-name {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .member-nim {
+            font-family: var(--font-display);
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--cyan-bright);
+            background: rgba(0, 229, 255, 0.1);
+            padding: 4px 9px;
+            border-radius: var(--radius-pill);
+            white-space: nowrap;
+        }
+
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 560px) {
+            .modal-actions {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            /* Tombol utama Unduh APK membentang penuh di baris atas agar 4 tombol sisanya rapi 2x2 */
+            .action-btn-span {
+                grid-column: 1 / -1;
+            }
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 16px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            transition: transform var(--transition), box-shadow var(--transition), background var(--transition), opacity var(--transition);
+        }
+
+        .action-btn-primary {
+            color: #041218;
+            background: linear-gradient(90deg, var(--teal-accent) 0%, var(--cyan-bright) 100%);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+        }
+
+        .action-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 28px rgba(56, 249, 255, 0.55);
+        }
+
+        .action-btn-outline {
+            color: var(--cyan-bright);
+            background: rgba(0, 229, 255, 0.06);
+            border: 1.5px solid rgba(56, 249, 255, 0.45);
+        }
+
+        .action-btn-outline:hover {
+            transform: translateY(-2px);
+            background: rgba(0, 229, 255, 0.16);
+            border-color: var(--cyan-bright);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
+        }
+
+        .action-btn-muted {
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed rgba(122, 163, 174, 0.38);
+            box-shadow: none;
+            opacity: 0.72;
+        }
+
+        .action-btn-muted:hover {
+            transform: none;
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(122, 163, 174, 0.55);
+            box-shadow: none;
+        }
+
+        /* =========================================================
+           8. TOAST NOTIFICATION (NON-INTRUSIVE)
+           ========================================================= */
+        .toast {
+            position: fixed;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            z-index: 1200;
+            padding: 13px 22px;
+            border-radius: var(--radius-pill);
+            background: rgba(9, 29, 38, 0.96);
+            border: 1px solid var(--cyan-bright);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(0, 229, 255, 0.28);
+            color: #ffffff;
+            font-size: 0.88rem;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            text-align: center;
+            max-width: calc(100vw - 32px);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Responsif Mobile */
+        @media (max-width: 540px) {
+            .navbar-inner {
+                height: 62px;
+            }
+            .brand {
+                font-size: 1.05rem;
+            }
+            .nav-links {
+                gap: 16px;
+            }
+            .nav-link {
+                font-size: 0.82rem;
+            }
+            .hero {
+                padding: 64px 0 72px;
+            }
+            .modal-dialog {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="#home" class="brand" aria-label="BSPACE Home">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span>BSPACE</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Navigasi Utama">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#proyek" class="nav-link">Proyek</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <div class="hero-badge">IK300 &bull; MOBILE PROGRAMMING &bull; PILKOM B 2024 UPI</div>
+
+            <h1 class="hero-title">BSPACE</h1>
+
+            <p class="hero-subtitle">
+                Etalase karya aplikasi mobile mahasiswa Program Studi Pendidikan Ilmu Komputer Kelas B 2024, FPMIPA Universitas Pendidikan Indonesia.
+            </p>
+
+            <div class="dosen-pill">
+                <span class="dosen-pill-dot" aria-hidden="true"></span>
+                <span>Dosen Pengampu: <strong>Erlangga, S.Kom., M.T.</strong></span>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#proyek" class="btn-pill btn-pill-cyan">Jelajahi Proyek</a>
+            </div>
+
+            <!-- Portal Cahaya Putih-Cyan -->
+            <div class="hero-portal-wrap" aria-hidden="true">
+                <div class="hero-portal-bloom"></div>
+                <div class="hero-portal-bar"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE RIBBON ATAS -->
+    <div class="marquee-ribbon" aria-hidden="true">
+        <div class="marquee-track">
+            <span class="marquee-item">BSPACE SHOWCASE &bull; IK300 MOBILE PROGRAMMING &bull; PENDIDIKAN ILMU KOMPUTER KELAS B 2024 &bull; UNIVERSITAS PENDIDIKAN INDONESIA &bull; </span>
+            <span class="marquee-item">BSPACE SHOWCASE &bull; IK300 MOBILE PROGRAMMING &bull; PENDIDIKAN ILMU KOMPUTER KELAS B 2024 &bull; UNIVERSITAS PENDIDIKAN INDONESIA &bull; </span>
+            <span class="marquee-item">BSPACE SHOWCASE &bull; IK300 MOBILE PROGRAMMING &bull; PENDIDIKAN ILMU KOMPUTER KELAS B 2024 &bull; UNIVERSITAS PENDIDIKAN INDONESIA &bull; </span>
+            <span class="marquee-item">BSPACE SHOWCASE &bull; IK300 MOBILE PROGRAMMING &bull; PENDIDIKAN ILMU KOMPUTER KELAS B 2024 &bull; UNIVERSITAS PENDIDIKAN INDONESIA &bull; </span>
+        </div>
+    </div>
+
+    <!-- ETALASE PROYEK -->
+    <main id="proyek" class="showcase-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-kicker">Karya Mahasiswa</span>
+                <h2 class="section-title">Etalase Proyek</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <!-- Grid Kartu Proyek (Dirender oleh JavaScript) -->
+            <div id="projectsGrid" class="projects-grid"></div>
+        </div>
+    </main>
+
+    <!-- MARQUEE RIBBON BAWAH -->
+    <div class="marquee-ribbon" aria-hidden="true">
+        <div class="marquee-track">
+            <span class="marquee-item">BSPACE SHOWCASE &bull; IK300 MOBILE PROGRAMMING &bull; PENDIDIKAN ILMU KOMPUTER KELAS B 2024 &bull; UNIVERSITAS PENDIDIKAN INDONESIA &bull; </span>
+            <span class="marquee-item">BSPACE SHOWCASE &bull; IK300 MOBILE PROGRAMMING &bull; PENDIDIKAN ILMU KOMPUTER KELAS B 2024 &bull; UNIVERSITAS PENDIDIKAN INDONESIA &bull; </span>
+            <span class="marquee-item">BSPACE SHOWCASE &bull; IK300 MOBILE PROGRAMMING &bull; PENDIDIKAN ILMU KOMPUTER KELAS B 2024 &bull; UNIVERSITAS PENDIDIKAN INDONESIA &bull; </span>
+            <span class="marquee-item">BSPACE SHOWCASE &bull; IK300 MOBILE PROGRAMMING &bull; PENDIDIKAN ILMU KOMPUTER KELAS B 2024 &bull; UNIVERSITAS PENDIDIKAN INDONESIA &bull; </span>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p class="footer-main">BSPACE &bull; IK300 Mobile Programming &bull; Pendidikan Ilmu Komputer Kelas B 2024 UPI</p>
+        <p class="footer-sub">Dosen Pengampu: <strong>Erlangga, S.Kom., M.T.</strong></p>
+    </footer>
+
+    <!-- MODAL DETAIL PROYEK -->
+    <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <span id="modalGroup" class="group-badge">Kelompok</span>
+                    <h3 id="modalTitle" class="modal-title">Nama Proyek</h3>
+                </div>
+                <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Tutup detail proyek">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Video Demo 16:9 -->
+            <div id="modalVideoBox" class="modal-video-box"></div>
+
+            <!-- Deskripsi Lengkap -->
+            <div class="modal-section-label">Deskripsi Proyek</div>
+            <p id="modalDesc" class="modal-desc"></p>
+
+            <!-- Anggota Kelompok -->
+            <div class="modal-section-label">Anggota Kelompok</div>
+            <div id="modalMembers" class="members-grid"></div>
+
+            <!-- 5 Tombol Aksi (Unduh APK full width + Grid 2x2 untuk SKPL, Panduan, PDF, GitHub) -->
+            <div class="modal-actions">
+                <a id="btnApk" href="#" target="_blank" rel="noopener noreferrer" class="action-btn action-btn-primary action-btn-span">
+                    Unduh APK
+                </a>
+                <a id="btnSkpl" href="#" target="_blank" rel="noopener noreferrer" class="action-btn action-btn-outline">
+                    Dokumen SKPL
+                </a>
+                <a id="btnGuide" href="#" target="_blank" rel="noopener noreferrer" class="action-btn action-btn-outline">
+                    Panduan Pengguna
+                </a>
+                <a id="btnPdf" href="#" target="_blank" rel="noopener noreferrer" class="action-btn action-btn-outline">
+                    Slide Presentasi (PDF)
+                </a>
+                <a id="btnGithub" href="#" target="_blank" rel="noopener noreferrer" class="action-btn action-btn-outline">
+                    Repositori GitHub
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        Tautan belum tersedia
+    </div>
+
+    <script>
+        /* =========================================================
+           DATA PROYEK & ANGGOTA KELOMPOK BSPACE
+           Isi pdfLink dengan:
+           1) File PDF langsung di folder repo (contoh: "pdf/kelompok1.pdf"), ATAU
+           2) Link Google Drive PDF (contoh: "https://drive.google.com/...")
+           ========================================================= */
+        const projects = [
+            {
+                group: "Kelompok 1",
+                name: "VocaTrack Mobile",
+                desc: "Platform navigasi karir berbasis skill-tree dengan sistem rekomendasi profesi (SAW) untuk siswa SMK RPL. Mencakup materi dan video terpantau, evaluasi resmi, tutor AI (VocaBot), hingga pengumpulan proyek akhir.",
+                youtubeId: "N1iq7X_DSd8",
+                apkLink: "https://drive.google.com/file/d/1MoQBol0BTsdbyxfgjxKmXZ7ZcV_5tSv_/view?usp=drive_link",
+                skplLink: "https://drive.google.com/file/d/1ORprUDpVlSD_z6GVdHwJGyU8x1QhrUjF/view?usp=drive_link",
+                guideLink: "https://drive.google.com/file/d/1eA9dekYKsEpQ4xbh7iDkfFLmi4zVDvFd/view?usp=drive_link",
+                pdfLink: "pdf/kelompok1.pdf",
+                githubLink: "https://github.com/ramentrash4/vocatrack-mobile",
+                members: [
+                    "Muhammad Mirza Fayzul Haq (2405216)",
+                    "Muhammad Romdhon Indra Galuh (2403463)",
+                    "Subhan Emir Smartyo (2400442)",
+                    "Diva Wahyu Nugraha (2405885)",
+                    "Fedora Ariefa Ardian (2400758)"
+                ]
+            },
+            {
+                group: "Kelompok 2",
+                name: "Finetern",
+                desc: "Aplikasi Android untuk validasi kompetensi praktikal dan pencocokan tempat magang (Prakerin) siswa SMK dengan industri (DUDI) melalui pemetaan keterampilan mikro, portofolio berbasis bukti, dan modul belajar Gemini AI.",
+                youtubeId: "g9GZxVGj93E",
+                apkLink: "https://drive.google.com/file/d/1bF7bq3ED77DfCteaP8peeyRXS5AMcXoA/view?usp=drive_link",
+                skplLink: "https://drive.google.com/file/d/14LoTFJ0YRUHgxXnKXLjRSmNaFbb15JKm/view?usp=drive_link",
+                guideLink: "https://drive.google.com/file/d/1HiB9oLblvtgRjtHkx9zMVxhMVBfgXkt-/view?usp=drive_link",
+                pdfLink: "",
+                githubLink: "https://github.com/tsalis-dev/finetern-app",
+                members: [
+                    "Muhamad Rizqi Cahyadi P (2402865)",
+                    "Randi Aditiya S (2403304)",
+                    "Tsalis Sholeh A (2404916)",
+                    "Adi Saputra K (2405020)",
+                    "Raihan Wira S (2408680)"
+                ]
+            },
+            {
+                group: "Kelompok 3",
+                name: "AlgoGo",
+                desc: "Aplikasi mobile edukasi pembelajaran algoritma dan pemrograman dasar Python secara interaktif dengan slogan Pahami. Susun. Kuasai. Menggunakan gamifikasi XP, streak harian, misi, lencana, dan papan peringkat dalam 6 unit terstruktur.",
+                youtubeId: "yq84HDGQTgI",
+                apkLink: "https://drive.google.com/file/d/1HrN-vfcB17aT26jBxXFJ-ipWzg896M_p/view?usp=drive_link",
+                skplLink: "https://drive.google.com/file/d/1R7QU5mCWJy2eK7YH4jx56piQcT52GBc1/view?usp=drive_link",
+                guideLink: "https://drive.google.com/file/d/1x8HoDLlKOpel2CTPl8JIrPZe_ORnecjy/view?usp=drive_link",
+                pdfLink: "pdf/kelompok3.pdf",
+                githubLink: "https://github.com/Tyas31/ALGOGO",
+                members: [
+                    "Tyas Setyaningsih (2401504)",
+                    "Siti Annazwa Ayu Fauziyah (2402024)",
+                    "Nayla Amelia Zahra (2401854)",
+                    "Faisal Gustianto (2404597)",
+                    "Dewa Ahmad Septriansyah (2401322)"
+                ]
+            },
+            {
+                group: "Kelompok 4",
+                name: "Edungeon",
+                desc: "Aplikasi mobile pembelajaran Matematika SMA kelas X berbasis gamifikasi roguelike. Siswa menuntaskan modul materi lalu bertarung melawan monster dan Boss dalam 10 stage kuis dengan Hero Class, Kartu Buff, dan Badge pencapaian.",
+                youtubeId: "I-NX_-HRbUM",
+                apkLink: "https://drive.google.com/file/d/1XqlNdkne4GFOFM7nQBDCPVoV90Wb2azn/view?usp=drive_link",
+                skplLink: "https://drive.google.com/file/d/1wblmGizRlb4GZX-Rr-2i_BtbCBOObxyZ/view?usp=drive_link",
+                guideLink: "https://drive.google.com/file/d/1_ej8Y6ujzTDVX9b_ZVmgqZXw71DzzoYS/view?usp=drive_link",
+                pdfLink: "",
+                githubLink: "https://github.com/Rynr615/edungeon/tree/integrasi-presentasi",
+                members: [
+                    "Ryan Yanuar Pradana (2405188)",
+                    "Muhammad Haifan Aprielza (2403597)",
+                    "Muhamad Syamil Nathan R. (2404139)",
+                    "Muhammad Niran Marensya (2402637)",
+                    "Siti Maulida Rahmah (2409092)"
+                ]
+            },
+            {
+                group: "Kelompok 5",
+                name: "EduClass Mobile",
+                desc: "Aplikasi mobile pendukung pembelajaran untuk guru dan siswa sekolah menengah yang menyatukan pengelolaan kelas, jadwal, presensi, tugas, chat pribadi, StreakPet, dan notifikasi pengingat berjenjang (H-7, H-5, H-3).",
+                youtubeId: "b2GMb8uMcSc",
+                apkLink: "https://drive.google.com/file/d/1sn5XIEvL0vJLjB_ClTO5G_GVPODuAHWs/view?usp=drive_link",
+                skplLink: "https://drive.google.com/file/d/1zo3fxexv1L_GMKkjpBnq1Yj3iTabubyJ/view?usp=drive_link",
+                guideLink: "https://drive.google.com/file/d/1STR-t-j5pS183iHhMYEcP65MQQvSjds0/view?usp=drive_link",
+                pdfLink: "pdf/kelompok5.pdf",
+                githubLink: "https://github.com/Banoo0/EduClass_MobileApp",
+                members: [
+                    "Rizki Rafli Darmawan (2404895)",
+                    "Dewi Mustika Hidayah (2402353)",
+                    "Afni Alya Putri (2401659)",
+                    "Reybano Ivander Lucky P. (2404862)",
+                    "Sofie Dwi Ananda (2404135)"
+                ]
+            },
+            {
+                group: "Kelompok 6",
+                name: "Logiterm",
+                desc: "Aplikasi mobile hasil karya Kelompok 6 pada mata kuliah IK300 Mobile Programming. Klik Lihat Detail untuk menonton video demonstrasi, mengunduh APK, serta mengakses dokumen SKPL, Panduan Pengguna, Slide PDF, dan repositori GitHub.",
+                youtubeId: "nRKu0q53Rk4",
+                apkLink: "https://drive.google.com/drive/folders/17jmEhtFy5G3W-aKmWG21JOUPs_TVJc-7?usp=drive_link",
+                skplLink: "https://drive.google.com/file/d/18IQYvYE7kJMAxYBmykZDNNdlgKtv5FU3/view?usp=drive_link",
+                guideLink: "https://drive.google.com/file/d/1wZPHADkf5ZGMg6tYpS-1YEosLz-8dwxd/view?usp=drive_link",
+                pdfLink: "pdf/kelompok6.pdf",
+                githubLink: "https://github.com/Haurarawr7/MobileProgramingProject",
+                members: [
+                    "Haura Agnia Ramadhani Amnun (2404043)",
+                    "Fakhira Zaafarani Husna (2405158)",
+                    "Foza Satria Gumilar (2410894)"
+                ]
+            },
+            {
+                group: "Kelompok 7",
+                name: "MangKiCode",
+                desc: "Aplikasi mobile hasil karya Kelompok 7 pada mata kuliah IK300 Mobile Programming. Klik Lihat Detail untuk menonton video demonstrasi, mengunduh APK, serta mengakses dokumen SKPL, Panduan Pengguna, Slide PDF, dan repositori GitHub.",
+                youtubeId: "L2hTYc4Xyeg",
+                apkLink: "https://drive.google.com/file/d/1wzWwjnAlZ7tFX9-zqtf3sXAZ0cB_pjHk/view?usp=drive_link",
+                skplLink: "https://drive.google.com/file/d/1ztzwamZvb2u0KkvfQLsujGIM1ecONTVf/view?usp=drive_link",
+                guideLink: "https://drive.google.com/file/d/1o0JcG7_zwZXlnfDNw5VTEyuMghHPnbTf/view?usp=drive_link",
+                pdfLink: "",
+                githubLink: "https://github.com/Rayen024/MangKiCode.git",
+                members: [
+                    "Dzaky Prima Yoga (2404626)",
+                    "Joy Christine Sijabat (2410072)",
+                    "Nayla Tiani Putri (2403800)",
+                    "Ryan Rahmawan (2402277)",
+                    "Siti Agisna Wahyuni (2404151)"
+                ]
+            },
+            {
+                group: "Kelompok 8",
+                name: "OtakAtik",
+                desc: "Aplikasi mobile hasil karya Kelompok 8 pada mata kuliah IK300 Mobile Programming. Klik Lihat Detail untuk menonton video demonstrasi, mengunduh APK, serta mengakses dokumen SKPL, Panduan Pengguna, Slide PDF, dan repositori GitHub.",
+                youtubeId: "DuTQOzRScIY",
+                apkLink: "https://drive.google.com/file/d/1hchFuJL72HnDC11o2gwg8m0z5tc2obLa/view?usp=drive_link",
+                skplLink: "https://drive.google.com/file/d/1rGfIr2_HsH3kaSTZNkYQD6AWI1n3qgjZ/view?usp=drive_link",
+                guideLink: "https://drive.google.com/file/d/1tKt-YQXpJNnwEZO3glpP2VWRMa1tHtSU/view?usp=drive_link",
+                pdfLink: "pdf/kelompok8.pdf",
+                githubLink: "https://github.com/gracelaulina/otakatik.git",
+                members: [
+                    "Ayu Mutia (2402238)",
+                    "Graceta Ulina S (2409403)",
+                    "Dhea Rizki Amalia (2408581)",
+                    "Faris Faizal Azhar (2408882)"
+                ]
+            },
+            {
+                group: "Kelompok 9",
+                name: "LearnBite",
+                desc: "Aplikasi mobile hasil karya Kelompok 9 pada mata kuliah IK300 Mobile Programming. Klik Lihat Detail untuk menonton video demonstrasi, mengunduh APK, serta mengakses dokumen SKPL, Panduan Pengguna, Slide PDF, dan repositori GitHub.",
+                youtubeId: "YoBtqmbqOWA",
+                apkLink: "https://drive.google.com/file/d/1CbU8P0p9FlUPYQmmUcv9skvnwX4IMvkd/view?usp=drive_link",
+                skplLink: "https://drive.google.com/file/d/1ctQAhMcyvBxXkgDH20-9Ju2F3DSDF6dM/view?usp=drive_link",
+                guideLink: "https://drive.google.com/file/d/1qWnKJoVa8ZH4u5OThIHDVodSV3quoXDP/view?usp=drive_link",
+                pdfLink: "",
+                githubLink: "https://github.com/FAIQWIJAKSANA/learnbite-app",
+                members: [
+                    "Mulkan Yusuf Alfarabi W (2410051)",
+                    "Faiq Wijaksana (2404057)",
+                    "Fa'aris Elka Hakim (2409753)"
+                ]
+            }
+        ];
+
+        // Elemen DOM utama
+        const projectsGrid = document.getElementById("projectsGrid");
+        const modal = document.getElementById("projectModal");
+        const modalCloseBtn = document.getElementById("modalCloseBtn");
+        const modalGroup = document.getElementById("modalGroup");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalVideoBox = document.getElementById("modalVideoBox");
+        const modalDesc = document.getElementById("modalDesc");
+        const modalMembers = document.getElementById("modalMembers");
+        const btnApk = document.getElementById("btnApk");
+        const btnSkpl = document.getElementById("btnSkpl");
+        const btnGuide = document.getElementById("btnGuide");
+        const btnPdf = document.getElementById("btnPdf");
+        const btnGithub = document.getElementById("btnGithub");
+        const toastEl = document.getElementById("toast");
+
+        let toastTimer = null;
+
+        /**
+         * Menampilkan notifikasi toast non-intrusif
+         */
+        function showToast(message) {
+            toastEl.textContent = message;
+            toastEl.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove("show");
+            }, 2800);
+        }
+
+        /**
+         * Memisahkan string "Nama (NIM)" menjadi objek { name, nim }
+         */
+        function parseMember(memberStr) {
+            const match = memberStr.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+            if (match) {
+                return { name: match[1].trim(), nim: match[2].trim() };
+            }
+            return { name: memberStr, nim: "" };
+        }
+
+        /**
+         * Membuat markup thumbnail kartu (YouTube atau placeholder cyan)
+         */
+        function createThumbnailHTML(project) {
+            if (project.youtubeId) {
+                const thumbUrl = `https://img.youtube.com/vi/${project.youtubeId}/hqdefault.jpg`;
+                return `
+                    <img src="${thumbUrl}" alt="Thumbnail ${project.name}" loading="lazy" onerror="this.style.display='none'">
+                    <div class="thumb-overlay">
+                        <div class="play-badge" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                            </svg>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="thumb-placeholder">
+                    <div class="thumb-placeholder-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                        </svg>
+                    </div>
+                    <span>${project.name}</span>
+                </div>
+            `;
+        }
+
+        /**
+         * Merender seluruh kartu proyek ke dalam grid etalase
+         */
+        function renderProjects() {
+            projectsGrid.innerHTML = "";
+
+            projects.forEach((project, index) => {
+                const card = document.createElement("article");
+                card.className = "project-card";
+                card.innerHTML = `
+                    <div class="card-thumb">
+                        ${createThumbnailHTML(project)}
+                    </div>
+                    <div class="card-body">
+                        <span class="group-badge">${project.group}</span>
+                        <h3 class="card-title">${project.name}</h3>
+                        <p class="card-desc">${project.desc}</p>
+                        <div class="card-footer">
+                            <button type="button" class="btn-detail" data-index="${index}">
+                                Lihat Detail
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                projectsGrid.appendChild(card);
+            });
+        }
+
+        /**
+         * Mengatur tombol aksi modal agar menampilkan toast & gaya redup jika link kosong / "#"
+         */
+        function configureActionButton(anchorEl, url, isPrimary, isSpan = false) {
+            const cleanUrl = url ? url.trim() : "";
+            const hasValidLink = Boolean(cleanUrl !== "" && cleanUrl !== "#");
+            const spanClass = isSpan ? " action-btn-span" : "";
+            anchorEl.href = hasValidLink ? cleanUrl : "#";
+            anchorEl.className = (hasValidLink
+                ? (isPrimary ? "action-btn action-btn-primary" : "action-btn action-btn-outline")
+                : "action-btn action-btn-muted") + spanClass;
+
+            if (hasValidLink) {
+                anchorEl.setAttribute("target", "_blank");
+                anchorEl.setAttribute("rel", "noopener noreferrer");
+                anchorEl.onclick = null;
+            } else {
+                anchorEl.removeAttribute("target");
+                anchorEl.onclick = function (e) {
+                    e.preventDefault();
+                    showToast("Tautan belum tersedia");
+                };
+            }
+        }
+
+        /**
+         * Membuka modal detail proyek
+         */
+        function openModal(index) {
+            const project = projects[index];
+            if (!project) return;
+
+            modalGroup.textContent = project.group;
+            modalTitle.textContent = project.name;
+            modalDesc.textContent = project.desc;
+
+            // Video Demo 16:9 atau kotak informasi
+            if (project.youtubeId) {
+                modalVideoBox.innerHTML = `
+                    <iframe
+                        id="modalYoutubeIframe"
+                        src="https://www.youtube.com/embed/${project.youtubeId}?rel=0"
+                        title="Video Demo ${project.name}"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                `;
+            } else {
+                modalVideoBox.innerHTML = `
+                    <div class="video-unavailable">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#38f9ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                        </svg>
+                        <strong>Video demo belum tersedia</strong>
+                        <span>Tautan video demonstrasi proyek ini akan segera ditambahkan.</span>
+                    </div>
+                `;
+            }
+
+            // Render Anggota Kelompok
+            modalMembers.innerHTML = "";
+            project.members.forEach((memberStr) => {
+                const { name, nim } = parseMember(memberStr);
+                const item = document.createElement("div");
+                item.className = "member-item";
+                item.innerHTML = `
+                    <span class="member-name">${name}</span>
+                    ${nim ? `<span class="member-nim">${nim}</span>` : ""}
+                `;
+                modalMembers.appendChild(item);
+            });
+
+            // Konfigurasi 5 tombol aksi (APK penuh di baris atas + SKPL, Panduan, PDF, GitHub)
+            configureActionButton(btnApk, project.apkLink, true, true);
+            configureActionButton(btnSkpl, project.skplLink, false);
+            configureActionButton(btnGuide, project.guideLink, false);
+            configureActionButton(btnPdf, project.pdfLink, false);
+            configureActionButton(btnGithub, project.githubLink, false);
+
+            // Tampilkan modal
+            modal.classList.add("open");
+            modal.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+        }
+
+        /**
+         * Menutup modal dan menghentikan pemutaran YouTube secara otomatis
+         */
+        function closeModal() {
+            const iframe = document.getElementById("modalYoutubeIframe");
+            if (iframe) {
+                iframe.src = "";
+            }
+            modalVideoBox.innerHTML = "";
+            modal.classList.remove("open");
+            modal.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+        }
+
+        // Event listener tombol "Lihat Detail" via event delegation
+        projectsGrid.addEventListener("click", (e) => {
+            const btn = e.target.closest(".btn-detail");
+            if (btn) {
+                const idx = Number(btn.getAttribute("data-index"));
+                openModal(idx);
+            }
+        });
+
+        // Tutup modal via tombol X
+        modalCloseBtn.addEventListener("click", closeModal);
+
+        // Tutup modal saat klik area luar dialog
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Tutup modal dengan tombol Escape
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && modal.classList.contains("open")) {
+                closeModal();
+            }
+        });
+
+        // Highlight link navigasi aktif saat diklik
+        document.querySelectorAll(".nav-link").forEach((link) => {
+            link.addEventListener("click", () => {
+                document.querySelectorAll(".nav-link").forEach((el) => el.classList.remove("active"));
+                link.classList.add("active");
+            });
+        });
+
+        // Inisialisasi halaman
+        renderProjects();
+    </script>
+</body>
+</html>
